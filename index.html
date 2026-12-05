@@ -58,6 +58,11 @@
     .demo-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-bottom:1px solid #405249;padding-bottom:.85rem;margin-bottom:1rem}.demo-head strong{font-size:1rem}.demo-tag{font-size:.875rem;color:var(--green);text-align:right}
     .project .demo p{font-size:.92rem;color:#ccdacc;margin-bottom:.95rem}.evidence{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}.evidence li{display:flex;align-items:flex-start;gap:.65rem;background:#22352c;padding:.64rem .7rem;border-radius:.35rem;font-size:.9rem}.symbol{color:var(--green);font-weight:800;min-width:.9rem;text-align:center}.evidence li:last-child .symbol{color:#f0d390}.review{margin-top:.9rem;border-left:2px solid var(--green);padding:.45rem .7rem;color:#e4f1e4;font-size:.875rem}.demo figcaption{font-size:.875rem;margin-top:.9rem;color:#b9cbbf}
     .section{padding:clamp(3.6rem,7vw,6rem) 0}.section-intro{color:var(--muted);max-width:44rem;margin-bottom:2rem}
+    .featured-tool{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;margin:0 0 1.25rem;padding:clamp(1.4rem,4vw,3rem);border:1px solid #c6d8c3;border-radius:1rem;background:#e1eddf}
+    .featured-tool h3{font:400 clamp(1.85rem,4vw,3.15rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin-bottom:.75rem}
+    .featured-tool p:not(.label){max-width:32rem;color:var(--muted)}.featured-tool .button{background:#17382a;color:#fff}.featured-tool .button:hover{background:#2b4e3d}
+    .tool-example{display:grid;grid-template-columns:1fr 1fr;gap:1px;overflow:hidden;border:1px solid #c1d2be;border-radius:.65rem;background:#c1d2be;margin:0}
+    .tool-example div{background:#f5f8f2;padding:.75rem 1rem}.tool-example dt{font-size:.875rem;color:#475b4e}.tool-example dd{margin:0;color:#143426;font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}.tool-example-label{margin:0 0 .4rem;font-size:.875rem}
     .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
     .project{border:1px solid var(--line);background:#fff;border-radius:.7rem;padding:1.3rem;min-width:0}.project:nth-child(2){background:#f0f5ec}.project:nth-child(3){background:#e8f0e7}
     .project h3{margin-bottom:.55rem;font:400 clamp(1.5rem,2.9vw,2rem)/1.15 Georgia,serif;letter-spacing:-.025em}.project p{color:var(--muted)}.project>p:not(.label){min-height:5.1rem}.project .label{margin-bottom:.65rem}.project summary,.project-link{font-weight:700;color:#264d35;padding:.7rem 0 .15rem;border-top:1px solid var(--line)}.project summary{cursor:pointer}.project-link{display:block;text-underline-offset:.25em}.project summary:hover{text-decoration:underline}.project dl{margin:1rem 0 0}.project dt{font-weight:700;margin:.7rem 0 .15rem}.project dd{margin:0;color:var(--muted)}
@@ -65,6 +70,8 @@
     footer .wrap{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.8rem 0}.top{color:#d7e7d9;font-size:.9rem;text-decoration:none}
     @media(max-width:850px){.hero{gap:2.3rem}.projects{grid-template-columns:1fr}.project>p:not(.label){min-height:0}}
     @media(max-width:690px){.wrap{width:calc(100% - 2rem)}.hero,.approach-inner{grid-template-columns:1fr}.hero{padding-top:3.5rem}.nav{min-height:66px}nav{gap:.75rem}.brand{font-size:.9rem}.portrait-stage{max-width:26rem}.approach h2{margin-bottom:0}}
+    @media(max-width:570px){.featured-tool{grid-template-columns:1fr}}
+    @media(max-width:400px){.nav{align-items:flex-start;flex-direction:column;gap:.4rem;padding:.6rem 0}.nav nav{flex-wrap:wrap}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
@@ -73,7 +80,7 @@
   <header class="dark">
     <div class="wrap nav">
       <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Sagar Kumar Patra</a>
-      <nav aria-label="Portfolio"><a href="#projects">Projects</a><a href="#about">About</a></nav>
+      <nav aria-label="Portfolio"><a href="receivables-mis.html">MIS Tool</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
     </div>
   </header>
   <main id="main">
@@ -82,7 +89,7 @@
         <div>
           <p class="label">Finance operations &amp; applied AI</p>
           <h1 id="hero-title">Building AI tools <em>for finance teams.</em></h1>
-          <p class="intro">I’m Sagar Kumar Patra, an accounts and finance executive. I use what I’ve learned from project billing, reconciliations, and monthly reporting to design tools for the people doing that work.</p>
+          <p class="intro">I’m Sagar Kumar Patra, an accounts and finance executive. I build tools for the finance work people do every day, from reconciling invoices to preparing monthly MIS reports.</p>
           <div class="hero-links"><a class="button" href="Sagar-Kumar-Patra-CV.pdf" download>Download CV (PDF)</a><a href="https://www.linkedin.com/in/sagar-visionary/">Connect on LinkedIn</a></div>
         </div>
         <figure class="portrait-stage">
@@ -93,7 +100,24 @@
     </section>
     <section class="section wrap" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Selected projects</h2>
-      <p class="section-intro">A public reporting starter kit and two AI product concepts grounded in everyday finance work.</p>
+      <p class="section-intro">Try a working collections report, browse the TallyPrime reporting starter kit, or explore two AI product concepts.</p>
+      <article class="featured-tool" aria-labelledby="receivables-title">
+        <div>
+          <p class="label">Interactive tool · Accounts receivable</p>
+          <h3 id="receivables-title">Receivables Ageing MIS</h3>
+          <p>Turn an invoice CSV into an INR collections report. See what is overdue, which customers need follow-up, and export the results for Excel.</p>
+          <a class="button" href="receivables-mis.html">Try the MIS tool</a>
+        </div>
+        <div>
+          <p class="tool-example-label">Example with sample data</p>
+          <dl class="tool-example">
+            <div><dt>Outstanding</dt><dd>₹2,51,000</dd></div>
+            <div><dt>Overdue</dt><dd>₹2,15,000</dd></div>
+            <div><dt>91+ days overdue</dt><dd>₹75,000</dd></div>
+            <div><dt>Open invoices</dt><dd>6</dd></div>
+          </dl>
+        </div>
+      </article>
       <div class="projects">
         <article class="project">
           <p class="label">Public project · Reporting</p><h3>Tally MIS India</h3>

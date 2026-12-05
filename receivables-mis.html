@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build an INR receivables ageing and collections MIS from an invoice CSV, with an Excel-ready export.">
+  <title>Receivables Ageing MIS | Sagar Kumar Patra</title>
+  <style>
+    :root{color-scheme:light;--ink:#15291f;--muted:#4c6153;--forest:#132b20;--paper:#f3f6ef;--line:#cddacf;--mint:#d8f0cf;--white:#fff;--accent:#bcec9e;--alert:#862b1a}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 'Segoe UI',system-ui,sans-serif}
+    a{color:inherit;text-underline-offset:.22em}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+    :focus-visible{outline:3px solid #3b7861;outline-offset:3px}.dark :focus-visible{outline-color:var(--accent)}
+    h1,h2,p{margin-top:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.035em}h1{font-size:clamp(2.65rem,6.4vw,5.45rem);margin-bottom:.8rem}h2{font-size:clamp(1.7rem,3.2vw,2.55rem);margin-bottom:.55rem}
+    .wrap{width:min(1100px,calc(100% - 2rem));margin:auto}.dark{background:var(--forest);color:#f1f6ed}.topbar{border-bottom:1px solid #486056}.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.95rem 0}.topbar a{font-weight:650}.header{padding:clamp(2rem,6vw,4.5rem) 0}.header p{max-width:43rem;margin:0;color:#d6e6dc;font-size:1.05rem}
+    main{padding:1.55rem 0 3.25rem}.panel{margin-bottom:1rem;border:1px solid var(--line);border-radius:.8rem;background:var(--white);padding:clamp(1rem,3vw,1.8rem)}
+    .controls{display:flex;align-items:end;gap:.85rem 1rem;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:.3rem;min-width:0}.field:first-child{flex:1 1 18rem}.field label{font-weight:700}.field input{border:1px solid #a9bcaf;border-radius:.35rem;background:var(--paper);color:var(--ink);padding:.62rem;min-width:0;max-width:100%}
+    .button{border:1px solid #30634d;border-radius:.35rem;padding:.64rem .93rem;font-weight:700;background:#214634;color:#fff}.button:hover:not(:disabled){background:#33644c}.button.ghost{background:transparent;color:#214634}.button.ghost:hover:not(:disabled){background:#e9f3e6}.secondary{display:flex;gap:.6rem;flex-wrap:wrap;margin:.9rem 0 0}
+    details{margin-top:.95rem}summary{cursor:pointer;font-weight:700}.help{color:var(--muted);max-width:58rem;margin:.45rem 0 0}.status{margin:.85rem 0 0;color:var(--muted)}.status:empty{display:none}.status.error{color:var(--alert);font-weight:650}.errors{margin:.45rem 0 0;color:var(--alert);padding-left:1.3rem}
+    .report-heading{display:flex;align-items:start;justify-content:space-between;gap:.75rem;flex-wrap:wrap}.report-heading p{color:var(--muted);margin-bottom:0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1rem 0 1.6rem}.metrics>div{background:#edf4e9;border:1px solid var(--line);border-radius:.55rem;padding:.75rem}.metrics dt{font-size:.88rem;color:var(--muted)}.metrics dd{font-size:clamp(1rem,2.25vw,1.46rem);font-variant-numeric:tabular-nums;font-weight:750;margin:0;overflow-wrap:anywhere}
+    .ageing{display:grid;gap:.8rem;margin:.9rem 0 1.6rem;padding:0;list-style:none}.ageing li{display:grid;grid-template-columns:8.5rem minmax(3rem,1fr) clamp(6rem,15vw,10rem);gap:.6rem;align-items:center}.bucket-value{text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.track{height:.7rem;background:#e6ece6;border-radius:.4rem;overflow:hidden}.track span{display:block;height:100%;background:#437a5e}.ageing li:last-child .track span{background:#9b5132}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:.5rem}.table-wrap:focus-visible{outline-offset:2px}table{width:100%;min-width:41rem;table-layout:auto;border-collapse:collapse}th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid #e1ebe1;overflow-wrap:anywhere}th{background:#e9f2e6;font-size:.875rem}td{font-size:.92rem}thead tr:last-child th{white-space:nowrap}tr:last-child td{border-bottom:0}.number{text-align:right;font-variant-numeric:tabular-nums}.table-note{font-size:.9rem;color:var(--muted);margin:.65rem 0 0}.overdue{color:var(--alert)}.section-title{margin-top:1.65rem}
+    footer .wrap{padding:1.2rem 0;font-size:.9rem;color:#d6e6dc}
+    @media(max-width:620px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ageing li{grid-template-columns:6.5rem minmax(2rem,1fr) 6rem;font-size:.875rem}.topbar .wrap{font-size:.875rem}.controls .button{flex-basis:100%}}
+  </style>
+</head>
+<body>
+  <header class="dark">
+    <div class="topbar"><div class="wrap"><a href="index.html">Sagar Kumar Patra</a><a href="index.html#projects">Portfolio projects</a></div></div>
+    <div class="header wrap">
+      <h1>Receivables Ageing MIS</h1>
+      <p>See what’s outstanding, find overdue invoices by customer, and export a collections follow-up list for Excel.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="panel" aria-labelledby="setup-title">
+      <h2 id="setup-title">Prepare your report</h2>
+      <div class="controls">
+        <div class="field"><label for="source">Invoice CSV</label><input id="source" type="file" accept=".csv,text/csv" aria-describedby="input-help"></div>
+        <div class="field"><label for="cut-off">Report as of</label><input id="cut-off" type="date" min="1900-01-01" max="2099-12-31" required></div>
+        <button class="button" type="button" id="generate" disabled>Generate report</button>
+      </div>
+      <div class="secondary">
+        <button class="button ghost" type="button" id="sample">Use sample data</button>
+        <button class="button ghost" type="button" id="template">Download blank template</button>
+      </div>
+      <details id="input-help">
+        <summary>CSV format and calculation</summary>
+        <p class="help">Use the template columns for customer, invoice number, invoice date, due date, invoice amount, and payments received. Use one row per invoice, amounts in INR, and dates as YYYY-MM-DD or DD/MM/YYYY. Enter payments received through the report date. Invoices due on the report date are current. Files are processed in this browser tab.</p>
+        <p class="help">Working from TallyPrime? Use the bill-wise outstandings report to cross-check the customer balances and map your data to the template. <a href="https://help.tallysolutions.com/manage-receivables-outstanding-tally/">TallyPrime receivables guide</a></p>
+      </details>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <ul class="errors" id="issues" hidden></ul>
+    </section>
+    <section class="panel" id="report" aria-labelledby="report-title" hidden>
+      <div class="report-heading"><div><h2 id="report-title">Collections report</h2><p id="report-meta"></p></div><button class="button" type="button" id="export">Export follow-up CSV</button></div>
+      <dl class="metrics" id="metrics"></dl>
+      <h2>Ageing by due date</h2>
+      <ul class="ageing" id="ageing"></ul>
+      <h2 class="section-title" id="customer-title">Customer priorities</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="customer-title">
+        <table><thead><tr><th scope="col">Customer</th><th scope="col" class="number">Open invoices</th><th scope="col" class="number">Overdue</th><th scope="col" class="number">91+ days</th><th scope="col" class="number">Outstanding</th></tr></thead><tbody id="customers"></tbody></table>
+      </div>
+      <p class="table-note" id="customer-note"></p>
+      <h2 class="section-title" id="invoice-title">Open invoices</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="invoice-title">
+        <table><thead><tr><th scope="col">Customer</th><th scope="col">Invoice no.</th><th scope="col">Due date</th><th scope="col" class="number">Days overdue</th><th scope="col" class="number">Outstanding</th></tr></thead><tbody id="invoices"></tbody></table>
+      </div>
+      <p class="table-note" id="invoice-note"></p>
+    </section>
+  </main>
+  <footer class="dark"><div class="wrap">Built by <a href="index.html">Sagar Kumar Patra</a></div></footer>
+  <script>
+    'use strict';
+
+    const columns = ['Customer', 'Invoice No', 'Invoice Date', 'Due Date', 'Invoice Amount', 'Payments Received'];
+    const bucketNames = ['Current', '1–30 days', '31–60 days', '61–90 days', '91+ days'];
+    const sampleDate = '2026-11-30';
+    const sampleCsv = [columns.join(','),
+      'Eastern Rail Works,ER-116,2026-11-10,2026-12-10,36000,0',
+      'Odisha Plant Services,OP-091,2026-10-15,2026-11-14,50000,8000',
+      'Eastern Rail Works,ER-106,2026-10-02,2026-11-01,30000,0',
+      'Cuttack Fabrication,CF-061,2026-09-10,2026-10-10,38000,10000',
+      'Odisha Plant Services,OP-062,2026-08-15,2026-09-14,52000,12000',
+      'Kalinga Industrial Supply,KI-028,2026-07-02,2026-08-01,85000,10000',
+      'Cuttack Fabrication,CF-051,2026-08-10,2026-09-09,12000,12000'
+    ].join('\n');
+    const dateFormatter = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const dayMs = 86_400_000;
+    const $ = (id) => document.getElementById(id);
+    const money = (paise) => inr.format(paise / 100);
+    const field = $('source');
+    const cutOff = $('cut-off');
+    let data = null;
+    let currentReport = null;
+    let fileReadId = 0;
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let line = 1;
+      let rowLine = 1;
+      let state = 'field';
+      function endRow() {
+        row.push(cell);
+        if (row.some((value) => value.trim())) rows.push({ line: rowLine, cells: row });
+        row = [];
+        cell = '';
+        rowLine = line + 1;
+        state = 'field';
+      }
+      text = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+      for (const char of text) {
+        if (state === 'quote') {
+          if (char === '"') state = 'closed';
+          else cell += char;
+        } else if (char === '"') {
+          if (state === 'closed') cell += '"';
+          else if (cell !== '') throw new Error(`Unexpected quote on line ${line}. Put quotes around the entire field.`);
+          state = 'quote';
+        } else if (char === ',') {
+          row.push(cell);
+          cell = '';
+          state = 'field';
+        } else if (char === '\n') {
+          endRow();
+        } else {
+          if (state === 'closed') throw new Error(`Expected a comma after a quoted field on line ${line}.`);
+          cell += char;
+        }
+        if (char === '\n') line += 1;
+      }
+      if (state === 'quote') throw new Error(`Unclosed quoted field starting in the record on line ${rowLine}.`);
+      endRow();
+      return rows;
+    }
+
+    function parseDate(value) {
+      let match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+      if (!match) {
+        const local = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
+        if (!local) return null;
+        match = [local[0], local[3], local[2], local[1]];
+      }
+      const [year, month, day] = match.slice(1).map(Number);
+      if (year < 1900 || year > 2099) return null;
+      const date = new Date(Date.UTC(year, month - 1, day));
+      return date.getUTCMonth() === month - 1 && date.getUTCDate() === day ? date : null;
+    }
+
+    function parseAmount(value) {
+      const amount = value.replace(/^₹\s*/, '');
+      if (!/^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})(?:\.\d{1,2})?$/.test(amount)) return null;
+      const [rupees, fraction = ''] = amount.replaceAll(',', '').split('.');
+      const paise = Number(rupees) * 100 + Number(fraction.padEnd(2, '0'));
+      return Number.isSafeInteger(paise) && paise <= 100_000_000_000 ? paise : null;
+    }
+
+    function buildReport(csv, reportDate) {
+      const rows = parseCsv(csv);
+      if (rows.length < 2) throw new Error('Add at least one invoice row below the CSV header.');
+      if (rows.length > 10_001) throw new Error('Limit the file to 10,000 invoice rows.');
+      const headers = rows[0].cells.map((cell) => cell.trim().toLowerCase().replace(/\s+/g, ' '));
+      const indexes = columns.map((column) => headers.indexOf(column.toLowerCase()));
+      const missing = columns.filter((_, index) => indexes[index] === -1);
+      if (missing.length) throw new Error(`Missing columns — ${missing.join(', ')}. Use the blank template.`);
+      if (new Set(headers).size !== headers.length) throw new Error('The header contains duplicate column names.');
+
+      const issues = [];
+      const open = [];
+      const seen = new Set();
+      let billed = 0;
+      let receipts = 0;
+      for (const { line, cells } of rows.slice(1)) {
+        if (cells.length !== headers.length) {
+          issues.push(`Line ${line} has ${cells.length} fields. Expected ${headers.length}.`);
+          continue;
+        }
+        const [customer, invoice, invoiceDateText, dueText, amountText, paidText] = indexes.map((index) => cells[index].trim());
+        const invoiceDate = parseDate(invoiceDateText);
+        const due = parseDate(dueText);
+        const amount = parseAmount(amountText);
+        const paid = paidText ? parseAmount(paidText) : 0;
+        const key = JSON.stringify([customer.toLowerCase(), invoice.toLowerCase()]);
+        if (!customer || !invoice) issues.push(`Line ${line} needs a customer and invoice number.`);
+        else if (seen.has(key)) issues.push(`Line ${line} repeats an invoice number for the same customer.`);
+        else if (!invoiceDate || !due || due < invoiceDate) issues.push(`Line ${line} has an invalid invoice or due date.`);
+        else if (invoiceDate > reportDate) issues.push(`Line ${line} has an invoice date after the report date.`);
+        else if (amount === null || paid === null || amount <= 0 || paid > amount) issues.push(`Line ${line} needs a positive invoice amount and payments no greater than that amount.`);
+        else {
+          seen.add(key);
+          billed += amount;
+          receipts += paid;
+          if (amount === paid) continue;
+          const days = Math.max(0, (reportDate - due) / dayMs);
+          const bucket = days === 0 ? 0 : Math.min(4, Math.ceil(days / 30));
+          open.push({ customer, invoice, due, amount, paid, balance: amount - paid, days, bucket });
+        }
+      }
+      if (issues.length) return { issues };
+
+      const balances = Array(5).fill(0);
+      const customerTotals = new Map();
+      for (const item of open) {
+        balances[item.bucket] += item.balance;
+        const key = item.customer.toLowerCase();
+        if (!customerTotals.has(key)) customerTotals.set(key, { name: item.customer, count: 0, balance: 0, overdue: 0, old: 0 });
+        const customer = customerTotals.get(key);
+        customer.count += 1;
+        customer.balance += item.balance;
+        if (item.days > 0) customer.overdue += item.balance;
+        if (item.bucket === 4) customer.old += item.balance;
+      }
+      const customers = Array.from(customerTotals.values()).sort((a, b) => b.overdue - a.overdue || b.balance - a.balance || a.name.localeCompare(b.name, 'en-IN'));
+      open.sort((a, b) => b.days - a.days || b.balance - a.balance);
+      return { date: reportDate, billed, receipts, outstanding: billed - receipts, overdue: billed - receipts - balances[0], balances, customers, open };
+    }
+
+    function element(tag, content, className) {
+      const node = document.createElement(tag);
+      if (content !== undefined) node.textContent = content;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function tableRows(tbody, dataRows, emptyMessage, columnCount) {
+      tbody.replaceChildren(...dataRows.map((values) => {
+        const tr = element('tr');
+        for (const [value, className] of values) tr.append(element('td', value, className));
+        return tr;
+      }));
+      if (dataRows.length === 0) {
+        const row = element('tr');
+        const cell = element('td', emptyMessage);
+        cell.colSpan = columnCount;
+        row.append(cell);
+        tbody.append(row);
+      }
+    }
+
+    function renderReport(report, label) {
+      $('report-meta').textContent = `${label} · As of ${dateFormatter.format(report.date)}`;
+      $('metrics').replaceChildren(...[
+        ['Total invoiced', money(report.billed)], ['Payments received', money(report.receipts)],
+        ['Outstanding', money(report.outstanding)], ['Overdue', money(report.overdue)]
+      ].map(([name, value]) => {
+        const group = element('div');
+        group.append(element('dt', name), element('dd', value));
+        return group;
+      }));
+      $('ageing').replaceChildren(...bucketNames.map((label, index) => {
+        const line = element('li');
+        const track = element('span', undefined, 'track');
+        const bar = element('span');
+        bar.style.width = `${report.outstanding ? 100 * report.balances[index] / report.outstanding : 0}%`;
+        track.setAttribute('aria-hidden', 'true');
+        track.append(bar);
+        line.append(element('span', label), track, element('strong', money(report.balances[index]), 'bucket-value'));
+        return line;
+      }));
+      const limit = 150;
+      tableRows($('customers'), report.customers.slice(0, limit).map((customer) => [
+        [customer.name], [customer.count, 'number'], [money(customer.overdue), 'number'], [money(customer.old), 'number'], [money(customer.balance), 'number']
+      ]), 'No customers have an outstanding balance.', 5);
+      tableRows($('invoices'), report.open.slice(0, limit).map((item) => [
+        [item.customer], [item.invoice], [dateFormatter.format(item.due)], [item.days, item.days ? 'number overdue' : 'number'], [money(item.balance), 'number']
+      ]), 'There are no open invoices.', 5);
+      $('customer-note').textContent = report.customers.length > limit ? `Showing ${limit} of ${report.customers.length} customers, ordered by overdue balance.` : 'Customers are ordered by overdue balance.';
+      $('invoice-note').textContent = report.open.length > limit ? `Showing the first ${limit} of ${report.open.length} invoices. The CSV includes all open invoices.` : `${report.open.length} open ${report.open.length === 1 ? 'invoice' : 'invoices'} · Oldest overdue first`;
+      $('export').disabled = report.open.length === 0;
+      $('report').hidden = false;
+    }
+
+    function status(message, error = false, issues = []) {
+      $('status').textContent = message;
+      $('status').classList.toggle('error', error);
+      $('issues').replaceChildren(...issues.slice(0, 10).map((issue) => element('li', issue)));
+      $('issues').hidden = issues.length === 0;
+    }
+
+    function generate() {
+      $('report').hidden = true;
+      currentReport = null;
+      if (!data) return;
+      const date = parseDate(cutOff.value);
+      if (!date) {
+        status('Enter a report date between 1900 and 2099.', true);
+        return;
+      }
+      try {
+        const report = buildReport(data.csv, date);
+        if (report.issues) {
+          const count = report.issues.length;
+          status(`Fix ${count} ${count === 1 ? 'row issue' : 'row issues'} before generating the report.${count > 10 ? ' Showing the first 10.' : ''}`, true, report.issues);
+          return;
+        }
+        currentReport = report;
+        renderReport(report, data.label);
+        status(`Report ready for ${dateFormatter.format(date)}.`);
+      } catch (error) {
+        status(error.message, true);
+      }
+    }
+
+    function today() {
+      const date = new Date();
+      return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
+    }
+
+    function csvField(value) {
+      let text = String(value);
+      if (typeof value === 'string' && /^\s*[=+\-@]/.test(text)) text = "'" + text;
+      return '"' + text.replaceAll('"', '""') + '"';
+    }
+
+    function saveCsv(filename, csv) {
+      const objectUrl = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    }
+
+    cutOff.value = today();
+    field.addEventListener('change', async () => {
+      const request = ++fileReadId;
+      const wasSample = data?.isSample;
+      data = null;
+      generate();
+      $('generate').disabled = true;
+      const file = field.files[0];
+      if (!file) { status(''); return; }
+      if (wasSample) cutOff.value = today();
+      if (!file.name.toLowerCase().endsWith('.csv') || file.size > 2_000_000) {
+        status('Choose a CSV file no larger than 2 MB.', true);
+        return;
+      }
+      if (file.size === 0) { status('The CSV file is empty.', true); return; }
+      status('Reading your CSV…');
+      try {
+        const csv = await file.text();
+        if (request !== fileReadId) return;
+        data = { csv, label: file.name };
+        $('generate').disabled = false;
+        generate();
+      } catch {
+        if (request === fileReadId) status('The browser could not read the CSV. Try selecting it again.', true);
+      }
+    });
+    cutOff.addEventListener('change', generate);
+    $('generate').addEventListener('click', generate);
+    $('sample').addEventListener('click', () => {
+      fileReadId += 1;
+      field.value = '';
+      cutOff.value = sampleDate;
+      data = { csv: sampleCsv, label: 'Fictional sample data', isSample: true };
+      $('generate').disabled = false;
+      generate();
+    });
+    $('template').addEventListener('click', () => saveCsv('receivables-input-template.csv', columns.join(',') + '\r\n'));
+    $('export').addEventListener('click', () => {
+      if (!currentReport) return;
+      const header = ['Report Date', 'Customer', 'Invoice No', 'Due Date', 'Days Overdue', 'Ageing Bucket', 'Invoice Amount INR', 'Payments Received INR', 'Outstanding INR'];
+      const asOf = currentReport.date.toISOString().slice(0, 10);
+      const rows = currentReport.open.map((item) => [asOf, item.customer, item.invoice, item.due.toISOString().slice(0, 10), item.days, bucketNames[item.bucket], item.amount / 100, item.paid / 100, item.balance / 100]);
+      saveCsv(`receivables-follow-up-${asOf}.csv`, [header, ...rows].map((row) => row.map(csvField).join(',')).join('\r\n'));
+    });
+  </script>
+</body>
+</html>
