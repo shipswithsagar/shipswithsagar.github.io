@@ -1,0 +1,56 @@
+.floating-contact {
+  position: fixed;
+  z-index: 10;
+  right: calc(clamp(.75rem, 2.4vw, 1.75rem) + env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(.75rem, 2.4vw, 1.75rem) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: .65rem;
+}
+
+.floating-contact .contact-action {
+  display: grid;
+  place-items: center;
+  width: 3.15rem;
+  height: 3.15rem;
+  border: 1px solid #f6fff5;
+  border-radius: 50%;
+  box-shadow: 0 3px 14px #0d231c52;
+  text-decoration: none;
+}
+
+.floating-contact .contact-action:hover {
+  translate: 0 -.18rem;
+  box-shadow: 0 6px 18px #0d231c65;
+}
+
+.floating-contact .contact-action:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #154838;
+}
+
+.floating-contact .contact-action--whatsapp {
+  background: #25d366;
+  color: #092e1a;
+}
+
+.floating-contact .contact-action--email {
+  background: #214634;
+  color: #f6fff5;
+}
+
+.floating-contact .contact-action svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+body > footer {
+  padding-bottom: calc(3.6rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floating-contact .contact-action {
+    transition: translate .15s ease, box-shadow .15s ease;
+  }
+}
