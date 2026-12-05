@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three working finance capstones for a fictional Indian manufacturer, with editable inputs, charts and an interview presentation.">
+  <title>Finance Capstones | Sagar Kumar Patra</title>
+  <link rel="stylesheet" href="contact.css">
+  <script src="finance-capstones.js" defer></script>
+  <style>
+    :root{color-scheme:light;--dark:#122a21;--ink:#14291f;--muted:#4c6355;--paper:#f1f5ee;--line:#cbd9ce;--lime:#c4efaa;--good:#276849;--bad:#9a3929;--teal:#26776b}
+    *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}a{color:inherit;text-underline-offset:.2em}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}:focus-visible{outline:3px solid #346e50;outline-offset:4px}
+    h1,h2,h3,p{margin:0 0 .7rem}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em;line-height:1.06}h1{font-size:clamp(2.65rem,7vw,6rem);max-width:55rem}h2{font-size:clamp(2rem,4vw,3.3rem)}h3{font-size:1.12rem}.wrap{width:min(1120px,calc(100% - 2rem));margin:auto}.dark{color:#f7fbf6;background:var(--dark)}
+    .top .wrap,.top nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.top .wrap{justify-content:space-between;padding:.95rem 0}.top{border-bottom:1px solid #3b5446}.top a{font-weight:650}.hero{padding:clamp(2.4rem,7vw,5.5rem) 0}.hero p:not(.eyebrow){max-width:43rem;color:#daeadf}.eyebrow{font-size:.86rem;font-weight:750;text-transform:uppercase;letter-spacing:.09em;color:#44705b}.dark .eyebrow{color:var(--lime)}
+    .project-nav{display:flex;gap:.55rem;flex-wrap:wrap;padding:1rem 0}.project-nav a,.button{border:1px solid #507160;border-radius:.38rem;padding:.55rem .8rem;font-weight:700}.project-nav a,.button.ghost{background:white;color:var(--ink)}.project-nav a:hover,.button.ghost:hover:not(:disabled){background:#e6f4df}.button{background:#214a35;color:white}.button:hover:not(:disabled){background:#346246}.panel{background:#fff;border:1px solid var(--line);border-radius:.8rem;margin:0 0 1.2rem;padding:clamp(1rem,3.5vw,2.1rem);scroll-margin-top:1rem}.scope{color:var(--muted);max-width:60rem}.row-controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.75rem 0}.brief{background:#e5efe1;border-left:3px solid #649b75;padding:.7rem .9rem;margin:.85rem 0}.brief p{margin:0}.grand{font-weight:750;font-variant-numeric:tabular-nums}
+    .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:1rem 0}.metrics div{border:1px solid var(--line);border-radius:.55rem;padding:.68rem .8rem;background:#f2f7ee}.metrics dt{font-size:.88rem;color:var(--muted)}.metrics dd{margin:0;font-weight:750;font-size:clamp(1.05rem,2.5vw,1.55rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .scroll{overflow:auto;border:1px solid var(--line);border-radius:.55rem}.scroll:focus-visible{outline-offset:2px}table{width:100%;border-collapse:collapse;min-width:45rem}th,td{padding:.48rem;border-bottom:1px solid #e2e9e2;text-align:left;vertical-align:middle}th{background:#e6f0e6;font-size:.88rem;white-space:nowrap}td{font-size:.9rem}tr:last-child td{border-bottom:0}.number{text-align:right;font-variant-numeric:tabular-nums}.bad,.error{color:var(--bad);font-weight:700}.good{color:var(--good);font-weight:700}
+    .input-cell{width:100%;min-width:6.7rem;padding:.35rem;border:1px solid #9eb3a5;border-radius:.3rem;background:#f9fbf8;color:var(--ink)}.input-cell[type=number]{text-align:right}.input-cell.text{min-width:8.3rem}.remove{color:var(--bad);background:#fff;border:1px solid #d0a299;border-radius:.35rem;padding:.32rem .5rem;white-space:nowrap}.error p{margin:.6rem 0}.parameters{display:flex;gap:.8rem 1.05rem;flex-wrap:wrap;margin:.8rem 0}.parameters label{display:grid;gap:.2rem;font-weight:650}.parameters input{max-width:12rem}
+    .bars{display:grid;gap:.5rem;list-style:none;padding:0;margin:.7rem 0 1.1rem}.bars li{display:grid;grid-template-columns:minmax(8rem,1fr) minmax(3rem,1.5fr) minmax(5rem,.72fr);align-items:center;gap:.6rem}.track,.split{border-radius:.35rem;overflow:hidden;background:#e9efe9;height:.7rem}.track span,.split span{display:block;height:100%;background:var(--good)}.track .bad-bar,.split .bad-bar{background:#a9523b}.split{display:flex;height:.9rem;margin:.75rem 0}.bar-amount{text-align:right;font-variant-numeric:tabular-nums}.visual-caption{color:var(--muted);font-size:.9rem}
+    .chart{margin:.9rem 0;overflow:hidden}.chart canvas{display:block;width:100%;height:clamp(13rem,33vw,19rem)}.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.55rem 0;color:var(--muted);font-size:.88rem}.legend span::before{content:"";display:inline-block;width:.9rem;height:.25rem;background:#247567;vertical-align:middle;margin-right:.35rem}.legend .stress::before{background:#a9523b}.legend .floor::before{height:0;background:none;border-top:2px dashed #586759}
+    .deck{background:#fff;scroll-margin-top:1rem}.deck-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin:0 0 .8rem}.deck-count{margin:0;color:var(--muted);font-variant-numeric:tabular-nums}.slide{min-height:25rem;padding:clamp(1.35rem,4.8vw,3.8rem);background:#edf3ea;border:1px solid #cedbd0;border-radius:.65rem;overflow-wrap:anywhere;font-family:"Segoe UI",system-ui,sans-serif}.slide h3{font-size:clamp(1.65rem,4vw,3.4rem);max-width:53rem;line-height:1.07;letter-spacing:-.035em}.slide p{max-width:49rem}.slide-cover{color:#f4faf3;background:linear-gradient(145deg,#112b21 65%,#2a503b);display:grid;align-content:center}.slide-cover h3{font-size:clamp(2.25rem,6.2vw,5rem)}.slide-cover .eyebrow{color:var(--lime)}.slide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.15rem;margin:1rem 0}.slide-stat{margin:0;color:#174b37;font-size:clamp(1.5rem,4vw,2.5rem);font-weight:800;font-variant-numeric:tabular-nums}.slide small{display:block;color:var(--muted)}.slide-cover small{color:#dceade}.slide details{margin-top:1rem}.slide summary{cursor:pointer;font-weight:700}.slide .chart canvas{height:13rem}.deck:fullscreen{overflow:auto;padding:clamp(1rem,3vw,3rem);background:#f0f5ef}.deck:fullscreen .slide{min-height:calc(100dvh - 10rem)}.presentation-status{min-height:1.5em;color:var(--muted);margin:.35rem 0}.sources{margin:0 0 1.8rem;color:var(--muted)}footer .wrap{padding:1.1rem 0}
+    @media(max-width:630px){.slide-grid{grid-template-columns:1fr}.bars li{grid-template-columns:minmax(6.2rem,1fr) minmax(2.2rem,1fr) minmax(4.4rem,.85fr);font-size:.83rem}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.top .wrap{gap:.35rem}.top nav{gap:.65rem}.parameters input{width:9.4rem}}
+    @media print{ @page{size:A4 landscape;margin:12mm} body{background:#fff}body>header,.project-nav,main>section:not(.deck),.sources,footer,.floating-contact,.deck>h2,.deck>.scope,.deck-controls,.presentation-status,.slide details{display:none!important}.wrap{width:100%}.deck{border:0;margin:0;padding:0}.slide,.slide[hidden]{display:block!important;min-height:0;break-after:page;break-inside:avoid;border-radius:0;padding:16mm;print-color-adjust:exact}.slide:last-of-type{break-after:auto}.slide h3{font-size:25pt}.slide .chart canvas{height:38mm}}
+  </style>
+</head>
+<body>
+  <header class="dark">
+    <div class="top"><div class="wrap"><a href="index.html">Sagar Kumar Patra</a><nav aria-label="Portfolio"><a href="index.html#projects">Projects</a><a href="receivables-mis.html">Receivables MIS</a></nav></div></div>
+    <div class="hero wrap">
+      <p class="eyebrow">Finance operations capstones</p>
+      <h1>Inside an Indian manufacturer’s finance team</h1>
+      <p>Work through three finance decisions at fictional Riverbend Components, an Odisha-based manufacturer. Edit the sample inputs, review the charts, and export your results. Your inputs stay in this browser tab.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav class="project-nav" aria-label="Capstone projects"><a href="#invoice-match">Invoice matching</a><a href="#monthly-mis">Monthly close MIS</a><a href="#cash-forecast">13-week cash forecast</a><a href="#presentation">Presentation</a></nav>
+
+    <section id="invoice-match" class="panel" aria-labelledby="ap-title">
+      <p class="eyebrow">Accounts payable</p><h2 id="ap-title">Supplier invoice match</h2>
+      <p class="scope">Check a supplier invoice against the purchase order (PO) and goods receipt (GRN). Edit the invoice quantities and unit rates to see which lines are ready for payment review.</p>
+      <div class="brief"><p>Use quantities in whole units and rates in INR before tax. Repeated supplier and invoice references are flagged on every occurrence. Use one line per invoice in this model.</p></div>
+      <div class="row-controls"><button class="button ghost" data-add="ap" type="button">Add invoice</button><button class="button ghost" data-reset="ap" type="button">Reset sample</button><button class="button" data-export="ap" type="button">Export match report</button></div>
+      <p class="error" id="ap-error" role="status" hidden></p>
+      <div id="ap-output"><dl class="metrics" id="ap-metrics"></dl><div class="split" id="ap-split" aria-hidden="true"></div><p class="visual-caption">Green shows ready invoices. Terracotta shows invoices that need review.</p></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Editable purchase and invoice data">
+        <table><thead><tr><th scope="col">Supplier</th><th scope="col">Invoice</th><th scope="col">PO qty</th><th scope="col">GRN qty</th><th scope="col">Billed qty</th><th scope="col">PO rate ₹</th><th scope="col">Billed rate ₹</th><th scope="col">Match result</th><th scope="col">Edit row</th></tr></thead><tbody id="ap-rows"></tbody></table>
+      </div>
+    </section>
+
+    <section id="monthly-mis" class="panel" aria-labelledby="mis-title">
+      <p class="eyebrow">Management reporting</p><h2 id="mis-title">Month-end Plan vs Actual MIS</h2>
+      <p class="scope">Explain the difference between Plan and actual operating profit. The November 2026 sample uses a department-level summary in INR.</p>
+      <div class="brief"><p>A positive profit impact is favourable. Higher costs reduce profit. The model covers the operating lines you enter.</p></div>
+      <div class="row-controls"><button class="button ghost" data-add="mis" type="button">Add reporting line</button><button class="button ghost" data-reset="mis" type="button">Reset sample</button><button class="button" data-export="mis" type="button">Export variance report</button></div>
+      <p class="error" id="mis-error" role="status" hidden></p>
+      <div id="mis-output"><dl class="metrics" id="mis-metrics"></dl><h3>Profit impact by line</h3><ul class="bars" id="mis-bars"></ul></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Editable monthly Plan and actuals">
+        <table><thead><tr><th scope="col">Reporting line</th><th scope="col">Type</th><th scope="col">Plan ₹</th><th scope="col">Actual ₹</th><th scope="col">Profit impact ₹</th><th scope="col">Edit row</th></tr></thead><tbody id="mis-rows"></tbody></table>
+      </div>
+    </section>
+
+    <section id="cash-forecast" class="panel" aria-labelledby="cash-title">
+      <p class="eyebrow">Treasury planning</p><h2 id="cash-title">13-week cash forecast</h2>
+      <p class="scope">Model the weekly closing cash balance from 7 December 2026. Move a share of collections one week later to see when cash drops below your minimum.</p>
+      <div class="parameters">
+        <label>Opening cash ₹ <input class="input-cell" id="opening" type="number" min="0" step=".01"></label>
+        <label>Minimum cash ₹ <input class="input-cell" id="floor" type="number" min="0" step=".01"></label>
+        <label>Collections delayed % <input class="input-cell" id="delay" type="number" min="0" max="100" step="1"></label>
+      </div>
+      <div class="row-controls"><button class="button ghost" data-reset="cash" type="button">Reset sample</button><button class="button" data-export="cash" type="button">Export cash forecast</button></div>
+      <p class="error" id="cash-error" role="status" hidden></p>
+      <div id="cash-output">
+        <dl class="metrics" id="cash-metrics"></dl>
+        <figure class="chart"><figcaption class="legend"><span>Base</span><span class="stress">With delayed collections</span><span class="floor">Minimum cash</span></figcaption><canvas id="cash-chart" aria-label="Weekly closing cash for the base and delayed collection scenarios. Exact values follow in the table." role="img"></canvas></figure>
+        <p class="visual-caption" id="cash-spill"></p>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Editable weekly cash flows and calculated closing cash">
+        <table><thead><tr><th scope="col">Week starting</th><th scope="col">Collections ₹</th><th scope="col">Payments ₹</th><th scope="col">Base closing ₹</th><th scope="col">Delayed closing ₹</th><th scope="col">Minimum cash check</th></tr></thead><tbody id="cash-rows"></tbody></table>
+      </div>
+    </section>
+
+    <section id="presentation" class="panel deck" aria-labelledby="deck-title">
+      <h2 id="deck-title">Interview presentation</h2>
+      <p class="scope">The slides use the original sample inputs. Each slide includes speaker notes.</p>
+      <div class="deck-controls"><button class="button ghost" id="slide-prev" type="button">Previous</button><button class="button ghost" id="slide-next" type="button">Next</button><p class="deck-count" id="slide-count" aria-live="polite"></p><button class="button" id="slide-full" type="button">Full screen</button><button class="button ghost" id="slide-print" type="button">Print or save PDF</button></div>
+      <article class="slide slide-cover">
+        <p class="eyebrow">Sagar Kumar Patra</p><h3>Three decisions for a manufacturing finance team</h3>
+        <p>Supplier invoice checks, monthly reporting, and 13-week cash planning at Riverbend Components.</p><small>Fictional company and sample data</small>
+        <details><summary>Speaker notes</summary><p>Introduce the case as a simulation of the work an Indian manufacturing finance team reviews during a payment run, month-end close, and weekly cash meeting.</p></details>
+      </article>
+      <article class="slide" hidden>
+        <h3>Three items need action</h3><p>The sample close and cash outlook point to three decisions for the finance manager.</p>
+        <div class="slide-grid"><div><p class="slide-stat">4 invoices</p><p>Accounts payable needs to check exceptions before the next payment run.</p><p class="slide-stat">₹1,65,000 below Plan</p><p>November operating profit fell below Plan.</p></div><div><p class="slide-stat">Week 3</p><p>A one-week delay on 25% of collections pushes cash below the ₹1,50,000 minimum.</p></div></div>
+        <details><summary>Speaker notes</summary><p>Use the three numbers to introduce the decisions. Start with the payment run, then show the month-end drivers and the cash scenario.</p></details>
+      </article>
+      <article class="slide" hidden>
+        <h3>Four invoices need review before payment</h3><p>Three checks compare the purchase order, goods receipt, and invoice. The supplier and invoice number together also identify repeated references.</p>
+        <div class="slide-grid"><div><h4>Review queue in the sample</h4><ul class="bars" id="deck-ap"></ul></div><div><p class="slide-stat">₹1,55,900</p><p>Gross value of flagged lines before tax. Both copies of the possible duplicate are included.</p></div></div>
+        <details><summary>Speaker notes</summary><p>Open the matching tool and reduce Kalinga Steel’s billed quantity to the quantity received. Show how the exception clears. Explain that flagged lines go to a reviewer before payment approval.</p></details>
+      </article>
+      <article class="slide" hidden>
+        <h3>Lower revenue and higher material costs explain most of the profit miss</h3><p>November 2026 operating profit was ₹3,25,000 against a ₹4,90,000 Plan.</p>
+        <div class="slide-grid"><div><h4>Impact on operating profit</h4><ul class="bars" id="deck-mis"></ul></div><div><p class="slide-stat">₹1,55,000</p><p>Combined negative impact of revenue and raw materials. Freight added ₹25,000, and other costs offset ₹15,000.</p></div></div>
+        <details><summary>Speaker notes</summary><p>Explain that expense variances use the opposite sign to revenue when showing their impact on profit. Ask production and procurement which movements they can substantiate from the ledger.</p></details>
+      </article>
+      <article class="slide" hidden>
+        <h3>Delayed collections breach the cash minimum in Week 3</h3><p>Under a 25% one-week delay, Week 3 closes at ₹1,20,000 versus ₹1,80,000 in the base case.</p>
+        <figure class="chart"><figcaption class="legend"><span>Base</span><span class="stress">25% delayed by one week</span><span class="floor">Minimum cash</span></figcaption><canvas id="deck-cash" role="img" aria-label="Weekly cash forecast for both scenarios with a minimum cash line. Week 3 dips below that line only in the delay scenario."></canvas></figure>
+        <details><summary>Speaker notes</summary><p>Change the delay assumption in the forecast. Point out that delays shift the timing, and that amounts pushed beyond Week 13 are shown separately.</p></details>
+      </article>
+      <article class="slide" hidden>
+        <h3>What the team does next</h3><div class="slide-grid"><div><h4>Accounts payable</h4><p>Resolve receipt and price differences and verify both duplicate references before approving payments.</p><h4>Management reporting</h4><p>Reconcile material and freight variances to the ledger and confirm the action owners at the close review.</p></div><div><h4>Treasury</h4><p>Validate the timing of Week 3 customer receipts with the collections team and review upcoming payments against the cash minimum.</p><h4>Weekly follow-up</h4><p>Refresh cash inputs with actual collections and payments, then rerun the delay case.</p></div></div>
+        <details><summary>Speaker notes</summary><p>Close by showing the export control. Describe who uses each output, where they get their inputs, and how they review the exceptions.</p></details>
+      </article>
+      <p class="presentation-status" id="presentation-status" role="status"></p>
+    </section>
+    <p class="sources">Workflow references <a href="https://help.tallysolutions.com/receipt-notes/">TallyPrime receipt notes</a> and <a href="https://help.tallysolutions.com/budgets/">TallyPrime budget variance</a>.</p>
+  </main>
+  <footer class="dark"><div class="wrap">Finance portfolio by <a href="index.html">Sagar Kumar Patra</a></div></footer>
+  <nav class="floating-contact" aria-label="Quick contact">
+    <a class="contact-action contact-action--whatsapp" href="https://wa.me/918763783420" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.9 2.8 21.3l4.5-1.2A9.4 9.4 0 1 0 4 16.9Z"/><path d="m8.2 6.9 1.6 2.6-1 1.1a7 7 0 0 0 3.6 3.6l1.1-1 2.6 1.6-.4 1.4a1.1 1.1 0 0 1-1.3.8 9.7 9.7 0 0 1-7.9-7.9A1.1 1.1 0 0 1 7.3 8z"/></svg></a>
+    <a class="contact-action contact-action--email" href="mailto:sagarpatra145@gmail.com" aria-label="Email Sagar Kumar Patra" title="Email Sagar Kumar Patra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+  </nav>
+</body>
+</html>
